@@ -1,0 +1,67 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Vite: Dev (abs node)",
+      "type": "shell",
+      "command": "C:/Progra~1/nodejs/node.exe ./node_modules/vite/bin/vite.js --port 5173 --strictPort",
+      "isBackground": true,
+      "group": "build",
+      "problemMatcher": [
+        {
+          "owner": "vite-dev",
+          "pattern": {
+            "regexp": ".*",
+            "file": 1,
+            "message": 0
+          },
+          "background": {
+            "activeOnStart": true,
+            "beginsPattern": "VITE ",
+            "endsPattern": "Local:   http://localhost:5173/"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Vite: Build (abs node)",
+      "type": "shell",
+      "command": "C:/Progra~1/nodejs/node.exe ./node_modules/vite/bin/vite.js build",
+      "isBackground": false,
+      "group": "build"
+    },
+    {
+      "label": "Vite: Preview (abs node)",
+      "type": "shell",
+      "command": "C:/Progra~1/nodejs/node.exe ./node_modules/vite/bin/vite.js preview --port 4173 --strictPort",
+      "isBackground": true,
+      "group": "build"
+    },
+    {
+      "label": "Open: Simple Browser (Dev)",
+      "type": "shell",
+      "command": "echo ${input:openSimpleBrowserDev}",
+      "isBackground": false,
+      "group": "build"
+    },
+    {
+      "label": "Dev: Start and Open",
+      "type": "shell",
+      "command": "echo Dev start",
+      "dependsOn": [
+        "Vite: Dev (abs node)",
+        "Open: Simple Browser (Dev)"
+      ],
+      "dependsOrder": "sequence",
+      "group": "build"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "openSimpleBrowserDev",
+      "type": "command",
+      "command": "simpleBrowser.show",
+      "args": "http://localhost:5173/"
+    }
+  ]
+}
